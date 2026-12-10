@@ -172,7 +172,7 @@
     \end{center}
     \column{0.5\textwidth}
     \begin{center}
-      \includegraphics[height=2cm]{Img/ferris.png}
+      \includegraphics[height=2cm]{Img/taskforce.png}
     \end{center}
   \end{columns}
 \end{frame}
@@ -199,20 +199,44 @@
 \section{Motivation}
 % ============================================================
 
+\begin{frame}{Pendant ce temps, dans les news\ldots}
+  \begin{columns}[t]
+    \column{0.48\textwidth}
+    \begin{tcolorbox}[safebox, title={\faRust\ Discord quitte Electron}]
+      \includegraphics[height=2.15cm]{Img/rustdiscord.png}\\
+      {\footnotesize\color{RustGray} (Discord fait déjà du Rust côté serveur depuis 2018.)}
+    \end{tcolorbox}
+     \begin{center}
+        \includegraphics[width=4cm]{Img/phpdead.png}
+      \end{center}
+    \column{0.48\textwidth}
+    \begin{tcolorbox}[safebox, title={\faRust\ Laravel passe au Rust}]
+      \small
+      Le framework PHP n°1 sort \textbf{Laravel Rust}
+      \begin{center}
+        \includegraphics[width=4.5cm]{Img/phptrash.jpg}
+      \end{center}
+      Même les devs PHP ont compris. Et vous~?
+      % {\footnotesize\color{RustGray} (Temps de build~: on n'en parlera pas.)}
+    \end{tcolorbox}
+  \end{columns}
+\end{frame}
+
 \begin{frame}{La stat qui fait mal au puriste du C}
   \begin{columns}[c]
     \column{0.52\textwidth}
     \begin{tcolorbox}[dangerbox, title={\faExclamationTriangle\ Chiffres réels}]
-      \large
       \begin{itemize}
-        \item \textbf{\color{DangerRed}$\sim$70\%} des CVE dans Chrome\\
-              $\to$ bugs \textbf{mémoire}
+        \item \textbf{\color{DangerRed}$\sim$70\%} des CVE graves de Chrome\\
+              $\to$ bugs \textbf{mémoire} (Google)
         \item \textbf{\color{DangerRed}$\sim$70\%} des CVE Windows\\
-              $\to$ idem (Microsoft, 2019)
-        \item \textbf{\color{DangerRed}$\sim$65\%} des CVE Android\\
-              $\to$ idem (Google, 2019)
+              $\to$ idem (Microsoft)
+        \item \textbf{\color{DangerRed}76\%} des CVE Android en 2019\\
+              $\to$ \textbf{\color{SafeGreen!70!black}moins de 20\%} en 2025.\\
+              Le changement~? Ils écrivent du \textbf{Rust}.
       \end{itemize}
     \end{tcolorbox}
+    {\footnotesize Code Rust d'Android~: densité de vulnérabilités mémoire \textbf{1000$\times$} plus faible que leur C/\CC\ (Google, nov.~2025).}
 
     \column{0.45\textwidth}
     \vspace{2em}
@@ -231,7 +255,7 @@
   \end{columns}
   \vspace{0.5em}
   \begin{center}
-    \large\textit{``On connaît le C depuis 50 ans, on a Valgrind, ASan, code reviews~--- \textbf{pourquoi ça continue~?}''}
+    \large\textit{On connaît le C depuis 50 ans, on a Valgrind, ASan, les code reviews pourtant \textbf{ça continue}...}
   \end{center}
 \end{frame}
 
@@ -241,14 +265,14 @@
     \begin{block}{Globalement}
       Langage \textbf{systèmes compilé}, \textbf{statiquement typé}, \textbf{sans GC}, qui rend les bugs mémoire \textbf{impossibles à compiler}.
     \end{block}
-    \vspace{0.5em}
-    \begin{itemize}
+    \vspace{0.3em}
+    \begin{itemize}\small
       \item Né chez \textbf{Mozilla Research} $\sim$2010
       \item Objectif~: réécrire Firefox sans bugs \CC
       \item Grande communauté (cargo, crates.io ...)
-      \item Stable depuis \textbf{2015}, ajd: edition 2024 (3ans)
-      \item Aujourd'hui~: Linux kernel, Android, Windows, AWS, Cloudflare, Discord\ldots
-      \item \faHeart\ \textbf{10 ans} consécutifs ``Most Loved Language'' (SO Survey)
+      \item 1.0 en \textbf{2015}, aujourd'hui \textbf{Rust 1.100} (nov.~2026), édition 2024
+      \item Aujourd'hui~: Linux kernel (plus ``expérimental'' depuis 2025), Android, Windows, AWS, Cloudflare, Discord\ldots
+      \item \faHeart\ \textbf{10 ans} d'affilée ``Most Loved'' (SO Survey), et en 2026 il dépasse \textbf{Go} et \textbf{PHP} en usage
     \end{itemize}
 
     \column{0.47\textwidth}
@@ -269,7 +293,38 @@
     % \end{tcolorbox}
     \begin{center}
       \includegraphics[height=3.9cm]{Img/racelang.jpg}
+      \includegraphics[height=2cm]{Img/Rust-for-Linux.png}
     \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Syntaxe de base}
+  \begin{columns}[t]
+    \column{0.8\textwidth}
+    \begin{tcolorbox}[safebox]
+      \begin{minted}[fontsize=\scriptsize]{rust}
+fn main() {
+    let mut vec = vec![1, 2, 3];            // Vector mutable
+    vec.push(4);                            // ajouter un élément
+    let x = 2;
+    if x > 1 { println!("x > 1"); }          // if sans else
+    match x {
+        1 => println!("un"),
+        2 => println!("deux"),
+        _ => println!("autre"),
+    }
+    while let Some(v) = vec.pop() {         // while + pattern matching
+        println!("pop: {}", v);
+    }
+    for i in 0..3 {                         // for sur plage
+        println!("{}", i);
+    }
+    for v in [10, 20, 30].iter() {          // for sur slice
+        println!("{}", v);
+    }
+}
+      \end{minted}
+    \end{tcolorbox}
   \end{columns}
 \end{frame}
 
@@ -335,7 +390,7 @@ int* get_val() {
   \end{columns}
   \vspace{1em}
   \begin{center}
-     {\footnotesize\color{RustGray} (Valgrind, ASan, Tsan détectent \textit{après}, pas toujours en prod. Rust refusera de \textit{compiler}.)}
+     {\footnotesize\color{RustGray} (Valgrind, ASan, TSan détectent \textit{après}, pas toujours en prod. Rust refusera de \textit{compiler}.)}
   \end{center}
 \end{frame}
 
@@ -368,9 +423,9 @@ int* get_val() {
     \begin{itemize}
       \item \textbf{Stack} : taille connue à la compilation,\\libération automatique en sortant du scope.
       \vspace{0.4em}
-      \item \textbf{Heap} : \ccode{malloc}/\ccode{free} en C,\\taille dynamique, \textbf{TU es responsables}.
+      \item \textbf{Heap} : \ccode{malloc}/\ccode{free} en C,\\taille dynamique, \textbf{TU es responsable}.
       \vspace{0.4em}
-      \item Le problème : ce \textit{``tu es responsables''}\\que Rust automatise \textbf{sans GC}.
+      \item Le problème : ce \textit{``tu es responsable''}\\que Rust automatise \textbf{sans GC}.
     \end{itemize}
   \end{columns}
 \end{frame}
@@ -413,8 +468,8 @@ int* get_val() {
       \large
       \begin{enumerate}
         \setlength\itemsep{0.6em}
-        \item Chaque valeur a \textbf{un seul owner} (propriétaire).
-        \item Il ne peut y avoir \textbf{qu'un seul owner à la fois}.
+        \item Chaque valeur a \textbf{un} owner (l'existence, no leaks).
+        \item Il ne peut y avoir \textbf{qu'un seul owner à la fois} (l'unicité, no double free).
         \item Quand l'owner sort du scope, la valeur est \textbf{détruite}.
       \end{enumerate}
     \end{tcolorbox}
@@ -423,7 +478,7 @@ int* get_val() {
   \begin{columns}[c]
     \column{0.5\textwidth}
     \begin{tcolorbox}[notebox]
-      \small En C, deux pointeurs peuvent pointer vers la même zone mémoire~--- source de \textbf{tous} les bugs précédents.\\[0.4em]
+      \small En C, deux pointeurs peuvent pointer vers la même zone mémoire, source des bugs précédents.\\[0.4em]
       En Rust, \textbf{par construction}, une seule variable est propriétaire à tout moment.
     \end{tcolorbox}
     \column{0.47\textwidth}
@@ -479,11 +534,11 @@ println!("{}", s1);
     \small
     \textbf{Types primitifs} (\rust{i32}, \rust{bool}, \rust{f64}\ldots) = \textbf{Copy} comme en C.\\
     \textbf{Types heap} (\rust{String}, \rust{Vec}\ldots) = \textbf{Move}~: transfert de propriété, pas copie profonde.\\
-    Copie explicite~: \rust{s1.clone()} (coûteux, et c'est \textbf{intentionnel}... c'est une mauvaise pratique en rust).
+    Copie explicite~: \rust{s1.clone()} (coûteux, mais \textbf{visible}~: au début, clonez sans honte, vous optimiserez plus tard).
   \end{tcolorbox}
 \end{frame}
 
-\begin{frame}[fragile]{Move error exemple}
+\begin{frame}[fragile]{Exemple d'erreur de move}
    \begin{columns}[t]
     \column{0.7\textwidth}
     \begin{tcolorbox}[dangerbox, title={\faTerminal\ Message du compilateur}]
@@ -538,7 +593,7 @@ error: could not compile `ownership` (bin "ownership") due to 1 previous error
         \item Traque la propriété \textbf{à la compilation}
         \item Libération \textbf{déterministe}~: à la fermeture du scope
         \item Zéro overhead runtime
-        \item Performances comparables voir supérieur à C/\CC\, \textit{si bien écrit}
+        \item Performances comparables, voire supérieures à C/\CC, \textit{si bien écrit}
       \end{itemize}
     \end{tcolorbox}
   \end{columns}
@@ -700,8 +755,10 @@ int* get() {
 fn get() -> &i32 {
     let x = 5;
     &x
-// error: `x` does not live long enough
 }
+// error[E0106]: missing lifetime specifier
+// avec &'static : error[E0515]: cannot
+//   return reference to local variable `x`
       \end{minted}
     \end{tcolorbox}
 
@@ -724,7 +781,7 @@ fn get() -> &i32 {
 \begin{frame}[fragile]{Les lifetimes}
   \begin{columns}[t]
     \column{0.6\textwidth}
-    \begin{tcolorbox}[safebox, title={\faRust\ Concrétement}]
+    \begin{tcolorbox}[safebox, title={\faRust\ Concrètement}]
       \begin{minted}[fontsize=\scriptsize]{rust}
 fn main() {
     let r;                // ---------+-- 'a
@@ -736,6 +793,10 @@ fn main() {
                           //          |
     println!("r: {r}");   //          |
 }                         // ---------+
+
+// error[E0597]: `x` does not live long enough
+//  -> 'b se termine avant 'a, mais r est
+//     encore utilisé dans le println!
       \end{minted}
     \end{tcolorbox}
     \column{0.4\textwidth}
@@ -771,7 +832,7 @@ fn main() {
 \section{Syntaxe \& Forces Expressives}
 % ============================================================
 
-\begin{frame}[fragile]{Les types de bases}
+\begin{frame}[fragile]{Les types de base}
   \begin{columns}[t]
     \column{0.6\textwidth}
     \begin{tcolorbox}[safebox, title={\faRust\ Types primitifs}]
@@ -853,7 +914,7 @@ p_mut.x = 10;                         // OK
   \begin{columns}[t]
     \column{0.48\textwidth}
     \begin{tcolorbox}[dangerbox, title={\faSkull\ NULL --- l'erreur à 1 milliard \$}]
-      \small Tony Hoare (inventeur de \texttt{null})~:\\
+      \small Tony Hoare (1934--2026, inventeur de \texttt{null})~:\\
       \textit{``I call it my billion-dollar mistake.''}\\[0.4em]
       Rust n'a \textbf{pas} de valeur \texttt{null}.\\
       À la place~: \rust{Option<T>}
@@ -878,7 +939,7 @@ match find(&[1, 2, 3], 2) {
 }
     \end{minted}
     \vspace{0.3em}
-    \begin{tcolorbox}[notebox, title={\faLightbulb Attention}]
+    \begin{tcolorbox}[notebox, title={\faLightbulb\ Attention}]
       \small Vous \textbf{ne pouvez pas} oublier de gérer le cas absent.\\
       Le compilateur vous y \textbf{force}.
     \end{tcolorbox}
@@ -925,36 +986,6 @@ fn process(s: &str) -> Result<i32, _> {
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Syntaxe de base}
-  \begin{columns}[t]
-    \column{0.8\textwidth}
-    \begin{tcolorbox}[safebox]
-      \begin{minted}[fontsize=\scriptsize]{rust}
-fn main() {
-    let mut vec = vec![1, 2, 3];            // Vector mutable
-    vec.push(4);                            // ajouter un élément
-    let x = 2;
-    if x > 1 { println!("x > 1"); }          // if sans else
-    match x {
-        1 => println!("un"),
-        2 => println!("deux"),
-        _ => println!("autre"),
-    }
-    while let Some(v) = vec.pop() {         // while + pattern matching
-        println!("pop: {}", v);
-    }
-    for i in 0..3 {                         // for sur plage
-        println!("{}", i);
-    }
-    for v in [10, 20, 30].iter() {          // for sur slice
-        println!("{}", v);
-    }
-}
-      \end{minted}
-    \end{tcolorbox}
-  \end{columns}
-\end{frame}
-
 \begin{frame}[fragile]{impl\&Traits~--- De l'OOP dans rust ?}
   \begin{columns}[t]
     \column{0.52\textwidth}
@@ -980,7 +1011,7 @@ fn print_area<T: Area>(shape: &T) { // Generics+trait bound
     println!("{}", shape.area());
 }
 let circle = Circle::new(10.0);
-print_area(circle);
+print_area(&circle);
     \end{minted}
     \column{0.44\textwidth}
     \begin{tcolorbox}[notebox, title={\faLightbulb\ Traits $\approx$ interfaces}]
@@ -1014,14 +1045,14 @@ cargo test            # lance les tests
 cargo doc             # génère la doc
 cargo add serde       # ajoute une dep
 cargo clippy          # lint
-cargo fmt             # formatte
+cargo fmt             # formate
       \end{minted}
     \end{tcolorbox}
 
     \column{0.47\textwidth}
     \begin{tcolorbox}[notebox, title={\faBoxOpen\ crates.io}]
       \small Registre de packages centralisé.\\
-      \textbf{> 150~000 crates} disponibles.\\[0.3em]
+      \textbf{> 200~000 crates} disponibles.\\[0.3em]
       \mintinline{toml}{[dependencies]}\\
       \mintinline{toml}{regex = "1.0"}\\[0.3em]
       Résolution déterministe via \texttt{Cargo.toml} (analogue du \texttt{package.json} chez NodeJS)
@@ -1063,7 +1094,7 @@ cargo fmt             # formatte
           \item Messages d'erreur \textbf{explicites} avec span précis
           \item Suggestions de correction concrètes
           \item \color{white}\bash{cargo clippy}\color{black}~: linter idiomatique
-          \item \color{white}\bash{cargo fmt}\color{black}~: formatteur~-- pas de débats de style
+          \item \color{white}\bash{cargo fmt}\color{black}~: formateur, pas de débats de style
           \item \color{white}\bash{cargo test}\color{black}~: tests unitaires intégrés
         \end{itemize}
     \end{tcolorbox}
@@ -1076,6 +1107,39 @@ cargo fmt             # formatte
     \includegraphics[width=18cm]{Img/clippy.png}
   \end{center}
 \end{frame}
+
+\begin{frame}[fragile]{Ce que la commu débat (et attend) en 2026}
+  \begin{columns}[t]
+    \column{0.5\textwidth}
+    \begin{tcolorbox}[safebox, title={\faCheckCircle\ Enfin arrivé~: Rust 1.100}]
+      \small
+      \begin{itemize}
+        \item Le \textbf{never type} \rust{!} est stable, après \textbf{10 ans} et \textbf{5 tentatives ratées}
+        \item Le cœur de l'\textbf{Allocator API} est stable (allocateurs custom pour \rust{Vec}, \rust{Box})
+        \item Et non, toujours pas de Rust 2.0. \textit{Jamais.}
+      \end{itemize}
+      \begin{minted}[fontsize=\scriptsize]{rust}
+fn parse(s: &str) -> Result<u32, !> { /*...*/ }
+// l'erreur est impossible, et le type le dit
+      \end{minted}
+    \end{tcolorbox}
+    \column{0.46\textwidth}
+    \begin{tcolorbox}[notebox, title={\faBalanceScale\ En chantier (roadmap 2026)}]
+      \small
+      \begin{itemize}
+        \item \textbf{cargo-script}~: un seul fichier \texttt{.rs}, ses dépendances dedans, et \color{white}\bash{cargo foo.rs}\color{black}
+        \item \textbf{Trait \texttt{Share}}~: fini les \rust{Arc::clone(&x)} partout
+        \item \textbf{Pin ergonomics}, \textbf{field projections}~: poussés par Rust for Linux
+        \item \textbf{Polonius}~: le borrow checker nouvelle génération, qui acceptera plus de code correct
+      \end{itemize}
+    \end{tcolorbox}
+  \end{columns}
+  \vspace{0.3em}
+  \begin{center}
+    {\footnotesize\color{RustGray} Pas d'employés, seulement des contributeurs, des \textit{project goals} publics et des RFC débattues en ligne.}
+  \end{center}
+\end{frame}
+
 
 % ============================================================
 \section{}
@@ -1150,5 +1214,82 @@ cargo fmt             # formatte
   \end{center}
 \end{frame}
 }
+
+% ============================================================
+\section{Annexes}
+% ============================================================
+
+\begin{frame}[fragile]{Unsafe Rust}
+  \begin{columns}[t]
+    \column{0.5\textwidth}
+    \begin{tcolorbox}[dangerbox, title={\faSkull\ Un bloc \texttt{unsafe}}]
+      \begin{minted}[fontsize=\scriptsize]{rust}
+let x = 42;
+let p = &x as *const i32; // créer : safe
+unsafe {
+    // SAFETY: x vit encore, p est valide
+    println!("{}", *p);   // déréférencer : unsafe
+}
+      \end{minted}
+    \end{tcolorbox}
+    \begin{tcolorbox}[notebox, title={\faBook\ Les 5 différences}]
+      \footnotesize
+      Déréférencer un pointeur brut \textbullet\ appeler une fonction \rust{unsafe} (FFI, C\ldots) \textbullet\ modifier un \rust{static mut} \textbullet\ implémenter un trait \rust{unsafe} \textbullet\ lire une \rust{union}.\\[0.2em]
+      \textbf{C'est tout.} Le reste du langage ne bouge pas.
+    \end{tcolorbox}
+    \column{0.46\textwidth}
+    \begin{tcolorbox}[rulebox, title={\faBalanceScale\ Le contrat}]
+      \small
+      \begin{itemize}
+        \item \rust{unsafe} ne \textbf{coupe pas} le borrow checker
+        \item Ça veut dire~: \textit{``le compilo ne peut pas prouver l'invariant, c'est moi qui le garantis''}
+        \item D'où les commentaires \texttt{// SAFETY:}
+      \end{itemize}
+    \end{tcolorbox}
+    \begin{tcolorbox}[safebox, title={\faRust\ Les 3 règles}]
+      \begin{enumerate}
+        \item Aussi petit que possible
+        \item "SAFETY" comments
+        \item Pas d'API unsafe
+      \end{enumerate}
+      \rust{Vec}, \rust{String}, \rust{Mutex}\ldots sont écrits comme ça.\\
+      Vous, vous ne voyez que la partie safe (rule 3).
+    \end{tcolorbox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Fearless concurrency}
+  \begin{columns}[t]
+    \column{0.48\textwidth}
+    \begin{tcolorbox}[dangerbox, title={\faSkull\ Partager un \texttt{Rc} entre threads}]
+      \begin{minted}[fontsize=\scriptsize]{rust}
+let data = Rc::new(vec![1, 2, 3]);
+thread::spawn(move || {
+    println!("{:?}", data);
+});
+// error[E0277]: `Rc<Vec<i32>>` cannot
+//   be sent between threads safely
+      \end{minted}
+      \compilerr
+    \end{tcolorbox}
+    \column{0.48\textwidth}
+    \begin{tcolorbox}[safebox, title={\faRust\ \texttt{Arc} + \texttt{Mutex}}]
+      \begin{minted}[fontsize=\scriptsize]{rust}
+let data = Arc::new(Mutex::new(vec![1, 2, 3]));
+let d = Arc::clone(&data);
+thread::spawn(move || {
+    d.lock().unwrap().push(4);
+});
+      \end{minted}
+      \compilerok
+    \end{tcolorbox}
+  \end{columns}
+  \begin{tcolorbox}[notebox, title={\faLightbulb\ How the fuck~?}]
+    \small Les traits \rust{Send} et \rust{Sync} disent quels types peuvent traverser les threads.
+    \rust{Rc} n'est pas \rust{Send}, \rust{Arc} l'est. Et sans le \rust{Mutex}, impossible de modifier le vecteur partagé.\\
+    En C~: le mutex, c'est une convention. En Rust~: c'est \textbf{le type} qui l'impose.
+  \end{tcolorbox}
+\end{frame}
+
 
 \end{document}
