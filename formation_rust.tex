@@ -298,36 +298,6 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Syntaxe de base}
-  \begin{columns}[t]
-    \column{0.8\textwidth}
-    \begin{tcolorbox}[safebox]
-      \begin{minted}[fontsize=\scriptsize]{rust}
-fn main() {
-    let mut vec = vec![1, 2, 3];            // Vector mutable
-    vec.push(4);                            // ajouter un élément
-    let x = 2;
-    if x > 1 { println!("x > 1"); }          // if sans else
-    match x {
-        1 => println!("un"),
-        2 => println!("deux"),
-        _ => println!("autre"),
-    }
-    while let Some(v) = vec.pop() {         // while + pattern matching
-        println!("pop: {}", v);
-    }
-    for i in 0..3 {                         // for sur plage
-        println!("{}", i);
-    }
-    for v in [10, 20, 30].iter() {          // for sur slice
-        println!("{}", v);
-    }
-}
-      \end{minted}
-    \end{tcolorbox}
-  \end{columns}
-\end{frame}
-
 % ============================================================
 \section{Le problème du C}
 % ============================================================
@@ -831,6 +801,36 @@ fn main() {
 % ============================================================
 \section{Syntaxe \& Forces Expressives}
 % ============================================================
+
+\begin{frame}[fragile]{Syntaxe de base}
+  \begin{columns}[t]
+    \column{0.8\textwidth}
+    \begin{tcolorbox}[safebox]
+      \begin{minted}[fontsize=\scriptsize]{rust}
+fn main() {
+    let mut vec = vec![1, 2, 3];            // Vector mutable
+    vec.push(4);                            // ajouter un élément
+    let x = 2;
+    if x > 1 { println!("x > 1"); }          // if sans else
+    match x {
+        1 => println!("un"),
+        2 => println!("deux"),
+        _ => println!("autre"),
+    }
+    while let Some(v) = vec.pop() {         // while + pattern matching
+        println!("pop: {}", v);
+    }
+    for i in 0..3 {                         // for sur plage
+        println!("{}", i);
+    }
+    for v in [10, 20, 30].iter() {          // for sur slice
+        println!("{}", v);
+    }
+}
+      \end{minted}
+    \end{tcolorbox}
+  \end{columns}
+\end{frame}
 
 \begin{frame}[fragile]{Les types de base}
   \begin{columns}[t]
